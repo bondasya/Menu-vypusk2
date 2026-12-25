@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Меню из базовых продуктов: список покупок</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F5;--ink:#262524;--grey:#6B6862;--brown:#5C4638;--beige:#EFE8DD;--line:#D9D6D0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 40px}
+.kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+h1{font-weight:400;font-size:clamp(34px,9vw,48px);margin:6px 0 8px;line-height:1.1}
+.lead{color:var(--grey);margin:0 0 24px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:24px}
+.control{flex:1 1 280px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--brown);font-weight:600}
+.stepper{display:flex;background:var(--beige);border-bottom:2px solid var(--brown)}
+.stepper button{width:44px;height:48px;border:0;background:none;color:var(--brown);font:600 24px Inter,system-ui,sans-serif;cursor:pointer}
+.stepper input{width:52px;border:0;background:none;text-align:center;font:700 20px Inter,system-ui,sans-serif;color:var(--ink);padding:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;align-items:center;gap:14px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{appearance:none;width:18px;height:18px;flex:none;margin:0;border:2px solid var(--brown);display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--brown)}
+input[type=checkbox]:checked::after{content:"✓";color:var(--bg);font:700 13px/1 system-ui}
+.name{font-weight:600;flex:1}
+.qty{text-align:right;white-space:nowrap}
+li input:checked~span{opacity:.4;text-decoration:line-through}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.reset{margin-top:28px;background:none;border:1px solid var(--brown);color:var(--brown);padding:10px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+footer{display:flex;justify-content:space-between;border-top:1px solid #8A8780;margin-top:32px;padding-top:12px;font-size:12px;text-transform:uppercase}
+footer span:last-child{text-transform:none}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+
+:root{--green:#B7DE4A;--green-d:#7E9B22}
+.cover{padding-top:8px}
+.title{margin:0;text-transform:uppercase;line-height:.95;font-weight:800;font-size:clamp(36px,11.2vw,96px);letter-spacing:-.01em}
+.title span{display:block;font-weight:300;font-size:.66em;margin-top:6px}
+.issue{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:18px 0 20px}
+.num{font-weight:800;font-size:64px;line-height:.9}
+.num small{font-size:18px;text-transform:uppercase;margin-left:12px}
+.tag{display:block;color:var(--green-d);font-weight:700;font-size:20px;margin-top:4px}
+.badge{background:var(--green);font-weight:700;text-transform:uppercase;padding:12px 18px;font-size:15px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0 -20px 36px}
+.mosaic img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+h1{font-weight:800;text-transform:uppercase;font-size:clamp(28px,8vw,44px);border-top:6px solid var(--ink);padding-top:14px;margin-top:0}
+.controls{background:var(--beige);padding:14px 16px}
+.stepper{background:var(--bg)}
+footer{font-weight:600}
+.title{font-size:clamp(14px,3.8vw,32px)}
+.title span{margin-top:2px}
+.issue{margin:6px 0 8px;align-items:center}
+.num{font-size:22px}
+.num small{font-size:11px;margin-left:6px}
+.tag{font-size:11px;margin-top:1px}
+.badge{font-size:11px;padding:5px 8px}
+.cover{padding-top:0}
+main{padding-top:16px}
+.mosaic{margin-bottom:12px}
+.kicker{font-size:12px}
+h1{border-top:1px solid var(--ink);padding-top:8px;margin:4px 0 4px;font-size:clamp(23px,6.4vw,36px)}
+.lead{margin-bottom:14px}
+h3{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--beige);margin:20px 0 0;padding:10px 12px;font-size:16px}
+h3 b::before{content:"■";color:var(--brown);margin-right:10px}
+h3 small{font-weight:400;font-size:12px;color:var(--grey);text-align:right}
+li label{align-items:flex-start}
+input[type=checkbox]{margin-top:2px}
+.name{display:block}
+.amount{display:block;font-size:15px}
+.note{color:var(--grey)}
+li input:checked~div{opacity:.4;text-decoration:line-through}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+<p class="title">Меню из базовых<span>продуктов</span></p>
+<div class="issue"><div><span class="num">01<small>выпуск</small></span></div><span class="badge">Нет сил готовить</span></div>
+</header>
+<p class="kicker">02 / Покупки</p>
+<h1>Список покупок</h1>
+<p class="lead">Впишите, на сколько человек готовите, и список пересчитается. Купленное отмечайте касанием.</p>
+<div class="controls"><div class="control"><span>Сколько человек</span>
+<div class="stepper"><button data-d="-1" aria-label="Меньше">−</button><input id="people" inputmode="numeric" value="2" aria-label="Сколько человек"><button data-d="1" aria-label="Больше">+</button></div></div></div>
+<div class="cols"><div id="left"></div><div id="right"></div></div>
+<button class="reset" id="reset">Снять все отметки</button>
+<footer><span>Меню из базовых продуктов</span><span>@tolerant.cook</span></footer>
+</main>
+<script>
+const DATA={"left": [{"t": "Мясо и рыба", "h": "", "i": [["Голень индейки", "[2|штука|штуки|штук]", "около [1,5]–[1,8] кг с костью"], ["Куриная печень", "[500] г", ""], ["Паштет готовый", "[1|упаковка|упаковки|упаковок] на завтрак дня 1", "Если берёте и на ужин дня 3, куриная печень не нужна."], ["Филе рыбы (лосось)", "[700]–[800] г", ""], ["Солёный лосось или форель", "[200] г", "[2|упаковка|упаковки|упаковок] по 100 г"], ["Говядина или котлеты для бургера", "около [400] г сырого", ""], ["Тунец", "[200] г без жидкости", "[1]–[2] банки"], ["Сардины", "[200] г без жидкости", "[1]–[2] банки"], ["Креветки", "[200] г готовых очищенных", ""]]}, {"t": "Яйца и молочное", "h": "", "i": [["Яйца куриные", "[30|штука|штуки|штук]", "нужно [18]–[21], останется [9]–[12]"], ["Яйца перепелиные", "[20|штука|штуки|штук]", "[4] останутся"], ["Творог", "[500] г", ""], ["Йогурт густой из коровьего молока", "[600] г", ""], ["Брынза", "[300] г одного подходящего сыра", "Фета для фритаты по желанию."], ["Кефир", "[3] ст. л. (около [45] мл)", "имеющийся или самая маленькая упаковка"], ["Молоко миндальное", "[250] мл", ""]]}, {"t": "Овощи, зелень, фрукты", "h": "", "i": [["Морковь", "[3]–[4|средняя|средние|средних]", ""], ["Лук", "[1]–[2|штука|штуки|штук]", ""], ["Цветная капуста", "[600]–[650] г соцветий", "или [0,8]–[1] кг кочана"], ["Капуста белокочанная или пекинская", "[700]–[900] г сырой", "маленький кочан [1] кг оставит запас"], ["Тыква", "[500]–[600] г очищенной", ""], ["Овощная смесь замороженная", "[2|пакет|пакета|пакетов] по 400 г, без соуса", ""], ["Свёкла", "[250]–[300] г готовой", "или [300]–[350] г сырой"], ["Шпинат замороженный", "[500]–[600] г", "из [400] г заморозки около [200] г отжатого"], ["Шпинат свежий мытый", "[100]–[200] г", "день 4 ужин [50]–[100] г, день 7 по желанию"], ["Салатная зелень из пакета", "[300] г", ""], ["Петрушка", "[75]–[100] г", ""], ["Квашеная капуста", "[60] г", "домашняя или магазинная"], ["Чеснок", "[1|головка|головки|головок]", ""], ["Лимон", "[1]–[2|штука|штуки|штук]", ""], ["Банан", "[1|большой|больших|больших]", ""]]}], "right": [{"t": "Готовые продукты", "h": "", "i": [["Хумус готовый", "[250] г", ""], ["Фасоль белая", "[2|банка|банки|банок]", "[200] г без жидкости на блинчики; вторая про запас"], ["Кукуруза консервированная", "[1|небольшая банка|небольшие банки|небольших банок]", "нужно [100] г без жидкости"], ["Оливки", "[40] г", "из запаса или минимальная упаковка"], ["Бульон готовый", "[2,5]–[3] л", "Часть можно заменить бульоном от индейки."], ["Хлеб", "[1|упаковка|упаковки|упаковок]", "нужно [120] г, остальное заморозить"], ["Хлебцы (например, чечевичные)", "[1|небольшая упаковка|небольшие упаковки|небольших упаковок]", "нужно [80] г"]]}, {"t": "Крупы и мука", "h": "сначала проверьте дома", "i": [["Гречка", "около [200] г сухой", "+[100] г по желанию для быстрой сборки"], ["Паста", "около [250] г сухой", "+[160] г по желанию для быстрой сборки"], ["Полента (кукурузная крупа)", "[170] г или пшено [100] г", ""], ["Мука зелёной гречки", "[85] г", "+[40] г, если готовите крамбл №17"], ["Нутовая мука", "[50] г", ""], ["Рисовая мука", "около [50] г", "или другая безглютеновая, или пшеничная"], ["Кукурузный крахмал", "[15] г", "+[12] г для крамбла №17"], ["Разрыхлитель", "[1|пакетик|пакетика|пакетиков] 10 г", ""]]}, {"t": "Запасы", "h": "сначала проверьте дома", "i": [["Чиа", "[30] г", ""], ["Семечки одного вида", "[100] г", "тыквенные или конопляные"], ["Грецкие орехи", "[100] г", ""], ["Оливковое масло", "около [170] мл", "проверьте бутылку дома"], ["Гхи", "около [10] г", "из запаса"], ["Яблочный уксус, соль, перец, чай (ромашка), имбирь, ваниль, корица", "проверьте дома, покупайте только то, чего нет", ""]]}, {"t": "Сладкое, по желанию", "h": "", "i": [["Финики без косточек", "[150]–[170] г мягких", ""], ["Тёмный шоколад", "[100] г", ""], ["Ореховая паста", "арахисовая, миндальная, из кешью или фисташек", "столько, чтобы покрыть финики ровным слоем"], ["Яблоки", "[300] г", "примерно [2] средних"], ["Замороженные ягоды без сахара", "[250] г", ""], ["Миндальная мука", "[60] г", ""], ["Сливочное масло", "[50] г", ""], ["Сахар", "[25] г", ""]]}]};
+const KEY="tolerant-cook-bazovoe";
+let N=2,done={};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){N=d.N;done=d.done||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({N,done}))}catch(e){}};
+const form=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
+const calc=t=>t.replace(/\[([\d,]+)(?:\|([^\]|]+)\|([^\]|]+)\|([^\]|]+))?\]/g,(m,num,a,b,c)=>{
+  const dec=num.includes(","), k=dec?10:1;
+  const v=Math.ceil(Math.round(parseFloat(num.replace(",","."))*N/2*k*1000)/1000)/k;
+  const out=String(v).replace(".",",");
+  return a?out+" "+form(v,a,b,c):out;
+}).replace(/(\d+)–\1(?!\d)/g,"$1").replace(/(\d+) банки/g,(m,n)=>n+" "+form(+n,"банка","банки","банок"));
+const rows=[];
+for(const side of ["left","right"]) for(const sec of DATA[side]){
+  const h=document.createElement("h3");h.innerHTML="<b></b><small></small>";
+  h.firstChild.textContent=sec.t;h.lastChild.textContent=sec.h;
+  const ul=document.createElement("ul");
+  for(const [name,amount,note] of sec.i){
+    const li=document.createElement("li");
+    li.innerHTML='<label><input type="checkbox"><div><span class="name"></span><span class="amount"><span></span> <span class="note"></span></span></div></label>';
+    const box=li.querySelector("input");li.querySelector(".name").textContent=name;
+    box.checked=!!done[name];box.onchange=()=>{done[name]=box.checked;save()};
+    ul.append(li);
+    rows.push({box,a:li.querySelector(".amount span"),n:li.querySelector(".note"),amount,note});
+  }
+  document.getElementById(side).append(h,ul);
+}
+const input=document.getElementById("people");
+const clamp=v=>Math.min(50,Math.max(1,v));
+function render(){rows.forEach(r=>{r.a.textContent=calc(r.amount);r.n.textContent=calc(r.note)});save()}
+input.oninput=()=>{const t=input.value.trim();if(/^\d+$/.test(t)&&+t>0){N=clamp(+t);if(N!==+t)input.value=N;render()}};
+input.onblur=()=>input.value=N;input.onfocus=()=>input.select();
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{N=clamp(N+ +b.dataset.d);input.value=N;render()});
+document.getElementById("reset").onclick=()=>{done={};rows.forEach(r=>r.box.checked=false);save()};
+N=clamp(+N||2);input.value=N;render();
+</script>
+</body>
+</html>
